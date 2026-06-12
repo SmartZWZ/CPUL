@@ -1,0 +1,12 @@
+name = "cpul-site"
+main = "src/worker.ts"
+compatibility_date = "2026-06-12"
+
+[assets]
+directory = "./static"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cpul"
+database_id = "091188d8-d2f5-403b-871d-c52d1f3ec7a7"

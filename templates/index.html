@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}CPU 数据库{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="hero__title">CPU 数据库</div>
+    <div class="hero__sub">在没有 CPU‑L 的场景下，通过网页快速查型号、筛选规格、打开详情。</div>
+  </section>
+
+  <section class="panel">
+    <div class="panel__toolbar">
+      <div class="search">
+        <input id="q" class="input input--lg" placeholder="搜索型号/微架构/架构，例如 5950X / Alder Lake / Zen 3" />
+        <button id="search" class="btn btn--primary">搜索</button>
+      </div>
+      <div class="stats">
+        <span class="chip" id="total">总数: -</span>
+        <span class="chip" id="page">第 - / - 页</span>
+      </div>
+    </div>
+
+    <div class="filters">
+      <div class="field">
+        <label class="label">厂商</label>
+        <select id="vendor" class="input">
+          <option value="">全部</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label">插槽</label>
+        <select id="socket" class="input">
+          <option value="">全部</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label">架构</label>
+        <select id="arch" class="input">
+          <option value="">全部</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label">核显</label>
+        <select id="igpu" class="input">
+          <option value="">全部</option>
+          <option value="1">有</option>
+          <option value="0">无</option>
+          <option value="unknown">未知</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label">最少核心</label>
+        <input id="minCores" class="input" type="number" min="1" placeholder="例如 8" />
+      </div>
+      <div class="field">
+        <label class="label">最大 TDP(W)</label>
+        <input id="maxTdp" class="input" type="number" min="1" placeholder="例如 125" />
+      </div>
+    </div>
+
+    <div class="tablewrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>厂商</th>
+            <th>型号</th>
+            <th>微架构</th>
+            <th>插槽</th>
+            <th class="t-right">核心</th>
+            <th class="t-right">线程</th>
+            <th>核显</th>
+            <th class="t-right">基础(GHz)</th>
+            <th class="t-right">加速(GHz)</th>
+            <th class="t-right">TDP</th>
+            <th>发布时间</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>没有匹配结果</div>
+      <div class="error" id="err" hidden></div>
+    </div>
+
+    <div class="pager">
+      <button id="prev" class="btn">上一页</button>
+      <button id="next" class="btn">下一页</button>
+    </div>
+  </section>
+{% endblock %}

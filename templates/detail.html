@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{{ cpu.vendor }} {{ cpu.model }}{% endblock %}
+
+{% block content %}
+  <div class="crumbs">
+    <a class="link" href="/">← 返回搜索</a>
+  </div>
+
+  <section class="detailhead">
+    <div class="detailhead__title">{{ cpu.vendor }} {{ cpu.model }}</div>
+    <div class="detailhead__sub">
+      <span class="chip">{{ cpu.microarchitecture or "微架构未知" }}</span>
+      {% if cpu.socket %}<span class="chip">{{ cpu.socket }}</span>{% endif %}
+      {% if cpu.release_date %}<span class="chip">{{ cpu.release_date }}</span>{% endif %}
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <div class="card__title">核心规格</div>
+      <dl class="kv">
+        <div class="kv__row"><dt>架构</dt><dd>{{ cpu.architecture or "-" }}</dd></div>
+        <div class="kv__row"><dt>微架构</dt><dd>{{ cpu.microarchitecture or "-" }}</dd></div>
+        <div class="kv__row"><dt>制程(nm)</dt><dd>{{ cpu.process_nm or "-" }}</dd></div>
+        <div class="kv__row"><dt>核心 / 线程</dt><dd>{{ cpu.cores or "-" }} / {{ cpu.threads or "-" }}</dd></div>
+        <div class="kv__row"><dt>基础频率(GHz)</dt><dd>{{ cpu.base_ghz or "-" }}</dd></div>
+        <div class="kv__row"><dt>最高频率(GHz)</dt><dd>{{ cpu.boost_ghz or "-" }}</dd></div>
+        <div class="kv__row"><dt>L3 缓存(MB)</dt><dd>{{ cpu.l3_mb or "-" }}</dd></div>
+        <div class="kv__row"><dt>TDP(W)</dt><dd>{{ cpu.tdp_w or "-" }}</dd></div>
+      </dl>
+    </div>
+
+    <div class="card">
+      <div class="card__title">核显</div>
+      <dl class="kv">
+        <div class="kv__row">
+          <dt>是否有核显</dt>
+          <dd>
+            {% if cpu.igpu_present == 0 %}
+              无
+            {% elif cpu.igpu_present == 1 %}
+              有
+            {% else %}
+              未知
+            {% endif %}
+          </dd>
+        </div>
+        <div class="kv__row"><dt>核显型号</dt><dd>{{ cpu.igpu_name or "-" }}</dd></div>
+        <div class="kv__row"><dt>核显核心数</dt><dd>{{ cpu.igpu_cores or "-" }}</dd></div>
+        <div class="kv__row"><dt>核显基准频率(MHz)</dt><dd>{{ cpu.igpu_base_mhz or "-" }}</dd></div>
+        <div class="kv__row"><dt>核显加速频率(MHz)</dt><dd>{{ cpu.igpu_boost_mhz or "-" }}</dd></div>
+      </dl>
+    </div>
+
+    <div class="card">
+      <div class="card__title">平台与 IO</div>
+      <dl class="kv">
+        <div class="kv__row"><dt>插槽</dt><dd>{{ cpu.socket or "-" }}</dd></div>
+        <div class="kv__row"><dt>PCIe 版本</dt><dd>{{ cpu.pcie_version or "-" }}</dd></div>
+        <div class="kv__row"><dt>PCIe 通道</dt><dd>{{ cpu.pcie_lanes or "-" }}</dd></div>
+        <div class="kv__row"><dt>内存类型</dt><dd>{{ cpu.memory_type or "-" }}</dd></div>
+        <div class="kv__row"><dt>内存通道</dt><dd>{{ cpu.memory_channels or "-" }}</dd></div>
+      </dl>
+    </div>
+
+    <div class="card">
+      <div class="card__title">市场与跑分</div>
+      <dl class="kv">
+        <div class="kv__row"><dt>发布时间</dt><dd>{{ cpu.release_date or "-" }}</dd></div>
+        <div class="kv__row"><dt>首发价(USD)</dt><dd>{{ cpu.msrp_usd or "-" }}</dd></div>
+        <div class="kv__row"><dt>PassMark 单核</dt><dd>{{ cpu.passmark_single or "-" }}</dd></div>
+        <div class="kv__row"><dt>PassMark 多核</dt><dd>{{ cpu.passmark_multi or "-" }}</dd></div>
+        <div class="kv__row"><dt>Cinebench R23 单核</dt><dd>{{ cpu.cinebench_r23_single or "-" }}</dd></div>
+        <div class="kv__row"><dt>Cinebench R23 多核</dt><dd>{{ cpu.cinebench_r23_multi or "-" }}</dd></div>
+      </dl>
+    </div>
+
+    {% if cpu.notes %}
+    <div class="card">
+      <div class="card__title">备注</div>
+      <div class="note">{{ cpu.notes }}</div>
+    </div>
+    {% endif %}
+  </section>
+{% endblock %}
